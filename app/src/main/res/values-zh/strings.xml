@@ -23,6 +23,8 @@
     <string name="gl_title">选择默认的窗口标题品牌，应用跟随全局时将使用此值</string>
     <string name="home">模块主页</string>
     <string name="setting">设置</string>
+    <string name="title_config">功能配置</string>
+    <string name="title_system_hide">系统层隐藏</string>
     <string name="title_mode_global">全局</string>
     <string name="title_mode_label">标题模式</string>
     <string name="title_mode_custom">自定义</string>
@@ -42,11 +44,11 @@
     <string name="not_in_scope_suffix">（不在作用域中）</string>
     <string name="framework_not_connected">框架未连接，无法刷新</string>
     <string name="system_hide_warning">隐藏小窗边框/阴影，可能造成卡顿，非必要不开启。</string>
-    <string name="system_ui_enhancement">SystemUI菜单隐藏（Oplus增强）</string>
-    <string name="system_ui_enhancement_label">(SystemUI增强)</string>
-    <string name="system_ui_enhancement_warning">Oplus专用增强：隐藏小窗菜单。仅Oplus 15/16设备可用。</string>
-    <string name="system_ui_enhancement_enabled">SystemUI增强已开启，重启后生效</string>
-    <string name="system_ui_enhancement_disabled">SystemUI增强已关闭，重启后生效</string>
+    <string name="system_ui_enhancement">小窗菜单隐藏（Oplus增强）</string>
+    <string name="system_ui_enhancement_label">(Oplus增强)</string>
+    <string name="system_ui_enhancement_warning">Oplus专用增强：隐藏小窗菜单。适用于Oplus 15/16/17设备。</string>
+    <string name="system_ui_enhancement_enabled">Oplus增强已开启，重启后生效</string>
+    <string name="system_ui_enhancement_disabled">Oplus增强已关闭，重启后生效</string>
     <string name="feature_disabled_suffix">（未启用功能）</string>
     <string name="system_app">显示系统应用</string>
 

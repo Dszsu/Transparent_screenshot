@@ -23,6 +23,8 @@
     <string name="gl_title">Select a default window title brand. Apps following the global setting will use this value.</string>
     <string name="home">Module Homepage</string>
     <string name="setting">Settings</string>
+    <string name="title_config">App Configuration</string>
+    <string name="title_system_hide">System-level Hiding</string>
     <string name="title_mode_global">Global</string>
     <string name="title_mode_label">Title mode</string>
     <string name="title_mode_custom">Custom</string>
@@ -37,11 +39,11 @@
     <string name="not_in_scope_suffix"> (Not in Scope)</string>
     <string name="framework_not_connected">Framework not connected, cannot refresh</string>
     <string name="system_hide_warning">Hiding Floating Window borders/shadows, may cause lag. Enable only if necessary.</string>
-    <string name="system_ui_enhancement">SystemUI menu hiding (Oplus)</string>
-    <string name="system_ui_enhancement_label">(SystemUI)</string>
-    <string name="system_ui_enhancement_warning">Oplus-specific enhancement: hides the floating window (小窗) menu. Only works on Oplus 15/16 devices.</string>
-    <string name="system_ui_enhancement_enabled">SystemUI enhancement enabled, effective after reboot</string>
-    <string name="system_ui_enhancement_disabled">SystemUI enhancement disabled, effective after reboot</string>
+    <string name="system_ui_enhancement">Floating window menu hiding (Oplus)</string>
+    <string name="system_ui_enhancement_label">(Oplus)</string>
+    <string name="system_ui_enhancement_warning">Oplus-specific enhancement: hides floating window menu. Supports Oplus 15/16/17.</string>
+    <string name="system_ui_enhancement_enabled">Oplus enhancement enabled, effective after reboot</string>
+    <string name="system_ui_enhancement_disabled">Oplus enhancement disabled, effective after reboot</string>
     <string name="feature_disabled_suffix"> (Feature disabled)</string>
     <string name="system_app">Show system apps</string>
     <string name="scope_title">App Scope</string>

@@ -33,7 +33,7 @@ public class MainActivity extends AppCompatActivity implements App.ServiceListen
     private boolean systemHideEnabled = false;
 
     private final Handler searchHandler = new Handler(Looper.getMainLooper());
-    private final Runnable searchRunnable = () -> applyFilter();
+    private final Runnable searchRunnable = this::applyFilter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -58,15 +58,11 @@ public class MainActivity extends AppCompatActivity implements App.ServiceListen
         binding.rvApps.setAdapter(adapter);
         binding.rvApps.setVisibility(View.GONE);
 
-        binding.nestedScroll.setOnScrollChangeListener(new View.OnScrollChangeListener() {
-            @Override
-            public void onScrollChange(View v, int scrollX, int scrollY,
-                                       int oldScrollX, int oldScrollY) {
-                if (scrollY - oldScrollY > 8) {
-                    binding.fabAddScope.shrink();
-                } else if (oldScrollY - scrollY > 8) {
-                    binding.fabAddScope.extend();
-                }
+        binding.nestedScroll.setOnScrollChangeListener((View.OnScrollChangeListener) (v, scrollX, scrollY, oldScrollX, oldScrollY) -> {
+            if (scrollY - oldScrollY > 8) {
+                binding.fabAddScope.shrink();
+            } else if (oldScrollY - scrollY > 8) {
+                binding.fabAddScope.extend();
             }
         });
 
@@ -203,6 +199,7 @@ public class MainActivity extends AppCompatActivity implements App.ServiceListen
     protected void onDestroy() {
         super.onDestroy();
         searchHandler.removeCallbacks(searchRunnable);
+        if (adapter != null) adapter.shutdown();
         App.removeListener(this);
     }
 }

@@ -15,8 +15,8 @@
         android:name=".App"
         android:allowBackup="true"
         android:label="@string/app_name"
-        android:icon="@drawable/icon"
-        android:roundIcon="@drawable/icon"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Transparent_screenshot">
 
@@ -33,25 +33,25 @@
 
         <activity
             android:name=".ConfigActivity"
-            android:label="功能配置"
+            android:label="@string/title_config"
             android:parentActivityName=".MainActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".SettingsActivity"
-            android:label="品牌设置"
+            android:label="@string/setting"
             android:parentActivityName=".MainActivity"
             android:exported="false" />
         <activity
             android:name=".SystemHideActivity"
             android:exported="false"
-            android:label="系统层隐藏"
+            android:label="@string/title_system_hide"
             android:parentActivityName=".MainActivity"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".ScopeManageActivity"
             android:exported="false"
-            android:label="应用作用域"
+            android:label="@string/scope_title"
             android:parentActivityName=".MainActivity"
             android:windowSoftInputMode="adjustResize" />
 

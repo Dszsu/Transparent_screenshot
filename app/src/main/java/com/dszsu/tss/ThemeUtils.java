@@ -1,8 +1,6 @@
 package com.dszsu.tss;
 
 import android.content.Context;
-import android.content.res.Configuration;
-import android.graphics.Color;
 
 public final class ThemeUtils {
 

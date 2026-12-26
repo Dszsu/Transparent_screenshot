@@ -105,14 +105,12 @@ public class AppListRepository {
 
                 if (scope.contains("system") && !seen.contains("system")) {
                     AppInfo sysEntry = new AppInfo("", "system", true, false, false, false);
-                    try {
-
-                        SharedPreferences sp = service.getRemotePreferences("system_hide");
-
-                        if (sp != null) {
+                    if (service != null) {
+                        try {
+                            SharedPreferences sp = service.getRemotePreferences("system_hide");
                             sysEntry.setSystemUIEnhanced(sp.contains("system_ui_enhancement_enabled"));
+                        } catch (Throwable ignored) {
                         }
-                    } catch (Throwable ignored) {
                     }
                     apps.add(sysEntry);
                 }

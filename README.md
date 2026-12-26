@@ -79,11 +79,11 @@
 - 应用界面在设备本地仍然可见、可交互。
 - 系统截图、录屏或投射结果中 **不会包含** 该界面内容。
 
-### SystemUI 增强 - Oplus 小窗菜单隐藏
+### Oplus 增强 - 小窗菜单隐藏
 
-在 **设置** 中开启 **SystemUI 菜单隐藏（Oplus 增强）** 后，模块会 Hook SystemUI 进程中的 `FlexibleMenuManager`，在 OPPO/一加设备的自由窗口（小窗）弹出菜单时，自动对该菜单的 Surface 施加 `setSkipScreenshot`，使其不显示在截图/录屏中。
+在 **设置** 中开启 **小窗菜单隐藏（Oplus增强）** 后，模块会 Hook SystemUI 进程中的 `FlexibleMenuManager`（兼容无参及 `getWindowParams(int)` 签名）与 `ViewRootImpl`，在 OPPO/一加设备的自由窗口（小窗）弹出菜单时，自动对该菜单的 Surface 施加 `setSkipScreenshot`，使其不显示在截图/录屏中。
 
-此功能仅适用于 OPPO/一加 ColorOS 15/16 设备。
+适用于 OPPO/一加 ColorOS 15/16/17 设备。
 
 ### 修改窗口标题原理
 

@@ -64,7 +64,6 @@ public final class AppIconLoader {
             Drawable icon = null;
             try {
                 icon = pm.getApplicationIcon(pkg);
-            } catch (PackageManager.NameNotFoundException ignored) {
             } catch (Throwable ignored) {
             }
             final Drawable result = icon;

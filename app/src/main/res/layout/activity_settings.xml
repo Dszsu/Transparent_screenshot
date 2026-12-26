@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fitsSystemWindows="true"
@@ -55,7 +55,8 @@
                             android:layout_height="wrap_content"
                             android:hint="@string/gl_title"
                             android:inputType="none"
-                            android:popupBackground="@drawable/dropdown_background" />
+                            android:popupBackground="@drawable/dropdown_background"
+                            tools:ignore="LabelFor" />
                     </com.google.android.material.textfield.TextInputLayout>
                 </LinearLayout>
 

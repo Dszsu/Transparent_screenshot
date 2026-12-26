@@ -3,7 +3,6 @@ package com.dszsu.tss;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.MenuItem;
-import android.view.View;
 
 import android.widget.ArrayAdapter;
 import android.widget.TextView;
@@ -24,7 +23,6 @@ public class SettingsActivity extends AppCompatActivity implements App.ServiceLi
 
     private XposedService service;
     private AutoCompleteTextView spinnerBrand;
-    private int brandIndex = 0;
     private String[] brandLabels;
     private MaterialSwitch switchSystemHide;
     private MaterialSwitch switchSystemUIEnhancement;
@@ -97,7 +95,6 @@ public class SettingsActivity extends AppCompatActivity implements App.ServiceLi
             }
         }
         spinnerBrand.setText(brandLabels[pos], false);
-        brandIndex = pos;
 
         SharedPreferences sysPrefs = service.getRemotePreferences("system_hide");
         boolean hasPackages = sysPrefs.contains("packages");
@@ -128,7 +125,6 @@ public class SettingsActivity extends AppCompatActivity implements App.ServiceLi
     private void setupListeners() {
         spinnerBrand.setOnItemClickListener((parent, view, position, id) -> {
             if (loading) return;
-            brandIndex = position;
             saveGlobalTitle(BRAND_VALUES[position]);
         });
 
@@ -174,7 +170,6 @@ public class SettingsActivity extends AppCompatActivity implements App.ServiceLi
                             R.string.system_hide_enabled, Toast.LENGTH_LONG).show();
                 }
             } else {
-
                 ScopeManageActivity.triggerUninstallHotReload(service, "system");
                 service.removeScope(Collections.singletonList("system"));
                 service.getRemotePreferences("system_hide").edit().remove("packages").apply();
@@ -220,7 +215,6 @@ public class SettingsActivity extends AppCompatActivity implements App.ServiceLi
                             R.string.system_ui_enhancement_enabled, Toast.LENGTH_LONG).show();
                 }
             } else {
-
                 ScopeManageActivity.triggerUninstallHotReload(service, "com.android.systemui");
                 service.removeScope(Collections.singletonList("com.android.systemui"));
                 service.getRemotePreferences("system_hide").edit()

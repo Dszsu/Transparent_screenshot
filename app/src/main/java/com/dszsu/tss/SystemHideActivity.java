@@ -39,7 +39,7 @@ public class SystemHideActivity extends AppCompatActivity implements App.Service
     private String currentQuery = "";
 
     private final Handler refreshHandler = new Handler(Looper.getMainLooper());
-    private final Runnable refreshRetry = () -> ensureDataLoaded();
+    private final Runnable refreshRetry = this::ensureDataLoaded;
     private final Handler searchHandler = new Handler(Looper.getMainLooper());
     private final Runnable searchRunnable = () -> applyFilter(currentQuery);
 
@@ -269,6 +269,7 @@ public class SystemHideActivity extends AppCompatActivity implements App.Service
         super.onDestroy();
         refreshHandler.removeCallbacks(refreshRetry);
         searchHandler.removeCallbacks(searchRunnable);
+        if (adapter != null) adapter.shutdown();
         App.removeListener(this);
     }
 }

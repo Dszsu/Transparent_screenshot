@@ -41,7 +41,7 @@ public class ScopeManageActivity extends AppCompatActivity implements App.Servic
     private boolean showSystemApps = false;
 
     private final Handler refreshHandler = new Handler(Looper.getMainLooper());
-    private final Runnable refreshRetry = () -> ensureDataLoaded();
+    private final Runnable refreshRetry = this::ensureDataLoaded;
     private final Handler searchHandler = new Handler(Looper.getMainLooper());
     private final Runnable searchRunnable = () -> applyFilter(currentQuery);
 
@@ -292,7 +292,6 @@ public class ScopeManageActivity extends AppCompatActivity implements App.Servic
 
             for (HookedTarget t : service.getRunningTargets()) {
                 String pn = t.getProcessName();
-                if (pn == null) continue;
 
                 if (pn.equals(pkg) || pn.startsWith(pkg + ":")) {
                     Bundle extras = new Bundle();
@@ -312,6 +311,7 @@ public class ScopeManageActivity extends AppCompatActivity implements App.Servic
         super.onDestroy();
         refreshHandler.removeCallbacks(refreshRetry);
         searchHandler.removeCallbacks(searchRunnable);
+        if (adapter != null) adapter.shutdown();
         App.removeListener(this);
     }
 }

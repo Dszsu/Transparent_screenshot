@@ -22,6 +22,7 @@ import io.github.libxposed.service.XposedService;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -90,7 +91,7 @@ public class AppAdapter extends RecyclerView.Adapter<AppAdapter.ViewHolder> {
                     AppInfo n = incoming.get(newItemPosition);
 
                     return o.getNormalizedPackageName().equals(n.getNormalizedPackageName())
-                            && stringEquals(o.getLabel(), n.getLabel())
+                            && Objects.equals(o.getLabel(), n.getLabel())
                             && o.isInScope() == n.isInScope()
                             && o.hasConfig() == n.hasConfig()
                             && o.isSystemCritical() == n.isSystemCritical()
@@ -113,10 +114,6 @@ public class AppAdapter extends RecyclerView.Adapter<AppAdapter.ViewHolder> {
         if (position == 0) return 1;
         if (position == count - 1) return 2;
         return 3;
-    }
-
-    private static boolean stringEquals(String a, String b) {
-        return a == null ? b == null : a.equals(b);
     }
 
     @NonNull
@@ -198,8 +195,6 @@ public class AppAdapter extends RecyclerView.Adapter<AppAdapter.ViewHolder> {
             try {
                 disabled = service.getRemotePreferences(pkg).contains("disable_hook");
             } catch (Throwable ignored) {
-
-                disabled = false;
             }
         }
         holder.binding.switchHook.setChecked(!disabled);
@@ -224,6 +219,10 @@ public class AppAdapter extends RecyclerView.Adapter<AppAdapter.ViewHolder> {
     @Override
     public int getItemCount() {
         return list.size();
+    }
+
+    public void shutdown() {
+        diffExecutor.shutdownNow();
     }
 
     @Override

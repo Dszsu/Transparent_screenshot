@@ -79,11 +79,11 @@ In the top‑right menu of the main screen → **Settings**, you can choose a de
 - The app UI remains visible and interactive on the local device.
 - The window content **will not be included** in system screenshots, recordings, or casts.
 
-### SystemUI Enhancement – Oplus Floating Menu Hiding
+### Oplus Enhancement – Floating Menu Hiding
 
-When **SystemUI menu hiding (Oplus)** is enabled in **Settings**, the module hooks into `FlexibleMenuManager` in the SystemUI process. On OPPO/OnePlus devices, when the floating window menu appears, it automatically applies `setSkipScreenshot` to the menu’s Surface, hiding it from screenshots/recordings.
+When **Floating window menu hiding (Oplus)** is enabled in **Settings**, the module hooks `FlexibleMenuManager` (supporting both no-arg and `getWindowParams(int)` signatures) and `ViewRootImpl` in the SystemUI process. On OPPO/OnePlus devices, when the floating window menu appears, it automatically applies `setSkipScreenshot` to the menu’s Surface, hiding it from screenshots/recordings.
 
-This feature is only available on OPPO/OnePlus devices running ColorOS 15/16.
+Available on OPPO/OnePlus devices running ColorOS 15/16/17.
 
 ### How Window Title Modification Works
 

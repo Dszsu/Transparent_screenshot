@@ -89,6 +89,10 @@ public class ToggleAppListAdapter extends RecyclerView.Adapter<ToggleAppListAdap
         return currentList.size();
     }
 
+    void shutdown() {
+        diffExecutor.shutdownNow();
+    }
+
     @Override
     public void onViewRecycled(@NonNull VH holder) {
         super.onViewRecycled(holder);
@@ -99,7 +103,6 @@ public class ToggleAppListAdapter extends RecyclerView.Adapter<ToggleAppListAdap
     void submitList(@NonNull List<AppInfo> newList, @NonNull Set<String> newSelected) {
         final long generation = ++submitGeneration;
         if (currentList.isEmpty()) {
-            currentList.clear();
             currentList.addAll(newList);
             this.selected = new HashSet<>(newSelected);
             // 旧列表为空时全部条目都是新增，用精确的插入事件代替整表刷新
@@ -170,7 +173,7 @@ public class ToggleAppListAdapter extends RecyclerView.Adapter<ToggleAppListAdap
         void onToggle(String packageName, boolean enabled);
     }
 
-    static class VH extends RecyclerView.ViewHolder {
+    public static class VH extends RecyclerView.ViewHolder {
         final ItemSystemHideBinding b;
 
         VH(ItemSystemHideBinding b) {
